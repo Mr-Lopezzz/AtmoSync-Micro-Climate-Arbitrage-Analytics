@@ -107,7 +107,7 @@ python analysis.py
 
 Launch the dashboard:
 
-python -m streamlit run dashboard.py
+.\.venv\Scripts\python.exe -m streamlit run dashboard.py
 
 Open the dashboard in your browser:
 
