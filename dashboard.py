@@ -828,14 +828,22 @@ st.dataframe(
 
 st.markdown("#### 📊 Location Risk Comparison")
 
-chart_data = risk_by_location.set_index("location_id")
+risk_chart = risk_summary[["Risk_Score"]].reset_index()
+
+risk_chart["Chart_Location"] = [
+    f"{rank:02d} - {location}"
+    for rank, location in enumerate(risk_chart["location_id"], start=1)
+]
 
 st.bar_chart(
-    chart_data,
-    use_container_width=True,
-    y_label="Number of High-Risk Observations",
-    x_label="Monitoring Location"
+    risk_chart,
+    x="Chart_Location",
+    y="Risk_Score",
+    y_label="Relative Risk Score",
+    x_label="Monitoring Location",
+    use_container_width=True
 )
+print(risk_chart.to_string(index=False))
 
 st.caption(
     "Risk counts reflect high-risk observations within the selected filters."
@@ -860,7 +868,7 @@ with rc1:
     st.markdown("#### Rain Risk")
     st.bar_chart(
         view["rain_risk"].value_counts().reindex(
-            ["Low", "Medium", "High"], fill_value=0
+            ["Low", "Medium", "High", "Unknown"], fill_value=0
         )
     )
 
@@ -868,7 +876,7 @@ with rc2:
     st.markdown("#### Wind Risk")
     st.bar_chart(
         view["wind_risk"].value_counts().reindex(
-            ["Low", "Medium", "High"], fill_value=0
+            ["Low", "Medium", "High", "Unknown"], fill_value=0
         )
     )
 
