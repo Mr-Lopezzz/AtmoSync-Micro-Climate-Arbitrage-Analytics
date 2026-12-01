@@ -36,15 +36,26 @@ st.markdown("""
     }
 
     /* Sidebar */
-    [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #111B2E, #0B1526);
-    border-right: 1px solid #29415D;
+/* AtmoSync Multiselect Blue Tags */
+[data-testid="stMultiSelect"] span[data-tag] {
+    background: #0879D1 !important;
+    border: 1px solid #38BDF8 !important;
+    border-radius: 7px !important;
+    color: #FFFFFF !important;
 }
 
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2 {
-    color: #38BDF8;
-    font-weight: 800;
-    letter-spacing: 0.3px;
+[data-testid="stMultiSelect"] span[data-tag] > span {
+    color: #FFFFFF !important;
+    background: transparent !important;
+}
+
+[data-testid="stMultiSelect"] span[data-tag] button {
+    color: #FFFFFF !important;
+    background: transparent !important;
+}
+
+[data-testid="stMultiSelect"] span[data-tag] button svg {
+    color: #FFFFFF !important;
 }
 
     /* Main branding */
@@ -84,30 +95,37 @@ st.markdown("""
     max-width: 850px;
 }
 
-    .subtitle {
-        color: #38BDF8;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 2px;
-        margin-bottom: 30px;
-    }
+/* Premium Subtitle Typography */
+.subtitle {
+    color: #38BDF8;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    margin-bottom: 26px;
+    text-transform: uppercase;
+    line-height: 1.6;
+}
 
     /* Section headings */
-    .section-title {
-    font-size: 22px;
+/* Premium Section Headings */
+.section-title {
+    font-size: 23px;
     font-weight: 800;
     color: #F8FAFC;
-    margin-top: 30px;
-    margin-bottom: 18px;
-    padding-left: 13px;
+    margin-top: 38px;
+    margin-bottom: 22px;
+    padding: 4px 0 4px 15px;
     border-left: 4px solid #38BDF8;
-    letter-spacing: -0.4px;
-    }
+    letter-spacing: -0.5px;
+    line-height: 1.4;
+}
 
     /* KPI cards */
-    div[data-testid="stMetric"] {
+    /* Premium KPI Cards */
+div[data-testid="stMetric"] {
     background: linear-gradient(145deg, #172F4A, #101D31);
     border: 1px solid #315273;
+    border-top: 3px solid #38BDF8;
     border-radius: 18px;
     padding: 22px 20px;
     min-height: 125px;
@@ -142,13 +160,17 @@ div[data-testid="stMetric"]:hover {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
 }
 
-    [data-testid="stPlotlyChart"],
+    /* Premium Chart Containers */
+[data-testid="stPlotlyChart"],
 [data-testid="stVegaLiteChart"],
-[data-testid="stVegaLiteChart"] {
+[data-testid="stLineChart"],
+[data-testid="stAreaChart"],
+[data-testid="stBarChart"] {
     border-radius: 16px;
-    border: 1px solid #263F5B;
-    padding: 8px;
-    background: #101D30;
+    border: 1px solid #315273;
+    padding: 12px;
+    background: #101D30 !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
 }
     /* Download buttons */
     div.stDownloadButton > button {
@@ -207,10 +229,14 @@ div.stDownloadButton > button:hover {
             font-size: 30px;
         }
 
-        .main .block-container {
-            padding-left: 1rem;
-            padding-right: 1rem;
-        }
+/* Premium Dashboard Spacing */
+.main .block-container {
+    padding-top: 2.5rem;
+    padding-bottom: 3.5rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+    max-width: 1500px;
+}
     }
 </style>
 """, unsafe_allow_html=True)
@@ -711,6 +737,7 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+# Calculate location performance metrics
 kpi = view.groupby("location_id").agg(
     Avg_Temperature_C=("temperature_c", "mean"),
     Avg_Humidity_pct=("humidity_pct", "mean"),
@@ -720,7 +747,7 @@ kpi = view.groupby("location_id").agg(
     High_Wind_Count=("wind_risk", lambda s: (s == "High").sum())
 ).round(2)
 
-# Create cleaner display names
+# Rename columns
 kpi = kpi.rename(columns={
     "Avg_Temperature_C": "Temperature (°C)",
     "Avg_Humidity_pct": "Humidity (%)",
@@ -729,7 +756,8 @@ kpi = kpi.rename(columns={
     "High_Rain_Count": "High Rain Alerts",
     "High_Wind_Count": "High Wind Alerts"
 })
-# Rank locations by average comfort score
+
+# Rank locations by comfort score
 kpi = kpi.sort_values(
     by="Comfort Index",
     ascending=False
@@ -741,12 +769,30 @@ kpi.insert(
     range(1, len(kpi) + 1)
 )
 
+# Style table headers
+kpi_styled = kpi.style.set_table_styles([
+    {
+        "selector": "th",
+        "props": [
+            ("background-color", "#172F4A"),
+            ("color", "#38BDF8"),
+            ("font-weight", "bold"),
+            ("border", "1px solid #315273"),
+            ("padding", "10px")
+        ]
+    }
+])
+
+# Display Interactive Location Performance Table
 st.dataframe(
     kpi,
-    use_container_width=True,
+    width="stretch",
     hide_index=False,
-    height=300,
+    height=270,
     column_config={
+        "Performance Rank": st.column_config.NumberColumn(
+            format="%d"
+        ),
         "Temperature (°C)": st.column_config.NumberColumn(
             format="%.2f °C"
         ),
@@ -847,7 +893,7 @@ st.caption("Alert counts by monitoring location. Higher values indicate more fre
 st.dataframe(
     risk_display,
     hide_index=True,
-    use_container_width=True,
+    width="stretch",
     column_config={
         "Location": st.column_config.TextColumn(
             "Monitoring Location"
