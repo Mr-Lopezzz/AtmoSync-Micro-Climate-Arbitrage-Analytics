@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "atmosync_clean.csv"
 
 st.set_page_config(
-    page_title="AtmoSync | Climate Intelligence",
+    page_title="AtmoSync: Micro-Climate Arbitrage Analytics",
     page_icon="🌦️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -58,6 +58,34 @@ st.markdown("""
         letter-spacing: -1.5px;
         margin-bottom: 2px;
     }
+    /* Premium Header Card */
+.header-card {
+    background: linear-gradient(120deg, #142943, #0F1B2E);
+    border: 1px solid #294766;
+    border-radius: 18px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.status-label {
+    background: rgba(34, 197, 94, 0.10);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    color: #4ADE80;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.header-description {
+    color: #B7C7D9;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 18px;
+    max-width: 850px;
+}
 
     .subtitle {
         color: #38BDF8;
@@ -69,24 +97,32 @@ st.markdown("""
 
     /* Section headings */
     .section-title {
-        font-size: 21px;
-        font-weight: 750;
-        color: #F1F5F9;
-        margin-top: 22px;
-        margin-bottom: 16px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #F8FAFC;
+    margin-top: 30px;
+    margin-bottom: 18px;
+    padding-left: 13px;
+    border-left: 4px solid #38BDF8;
+    letter-spacing: -0.4px;
     }
 
     /* KPI cards */
     div[data-testid="stMetric"] {
-        background: linear-gradient(
-            145deg, #172942, #111C30
-        );
-        border: 1px solid #29415D;
-        border-radius: 14px;
-        padding: 20px;
-        min-height: 115px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-    }
+    background: linear-gradient(145deg, #172F4A, #101D31);
+    border: 1px solid #315273;
+    border-radius: 18px;
+    padding: 22px 20px;
+    min-height: 125px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.20);
+    transition: all 0.25s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    border-color: #38BDF8;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(56, 189, 248, 0.12);
+}
 
     div[data-testid="stMetricLabel"] {
         color: #A8B9CE;
