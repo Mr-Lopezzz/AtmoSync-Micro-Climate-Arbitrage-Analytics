@@ -37,18 +37,15 @@ st.markdown("""
 
     /* Sidebar */
     [data-testid="stSidebar"] {
-        background: #111B2E;
-        border-right: 1px solid #26364D;
-    }
+    background: linear-gradient(180deg, #111B2E, #0B1526);
+    border-right: 1px solid #29415D;
+}
 
-    [data-testid="stSidebar"] h2 {
-        color: #F8FAFC;
-        font-size: 20px;
-    }
-
-    [data-testid="stSidebar"] label {
-        color: #CBD5E1 !important;
-    }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2 {
+    color: #38BDF8;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
 
     /* Main branding */
     .main-title {
@@ -138,34 +135,40 @@ div[data-testid="stMetric"]:hover {
 
     /* Charts and tables */
     [data-testid="stDataFrame"] {
-        border: 1px solid #263B55;
-        border-radius: 12px;
-        overflow: hidden;
-    }
+    border: 1px solid #315273;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #101D30;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
 
     [data-testid="stPlotlyChart"],
-    [data-testid="stVegaLiteChart"] {
-        border-radius: 12px;
-    }
-
+[data-testid="stVegaLiteChart"],
+[data-testid="stVegaLiteChart"] {
+    border-radius: 16px;
+    border: 1px solid #263F5B;
+    padding: 8px;
+    background: #101D30;
+}
     /* Download buttons */
     div.stDownloadButton > button {
-        background: linear-gradient(
-            90deg, #0879D1, #0891B2
-        );
-        color: white;
-        border: none;
-        border-radius: 9px;
-        min-height: 44px;
-        font-weight: 700;
-        transition: 0.2s ease;
-    }
+    background: linear-gradient(110deg, #0879D1, #0891B2);
+    color: #FFFFFF;
+    border: 1px solid #38BDF8;
+    border-radius: 12px;
+    min-height: 48px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    box-shadow: 0 5px 15px rgba(8, 145, 178, 0.18);
+    transition: all 0.25s ease;
+}
 
-    div.stDownloadButton > button:hover {
-        background: #0EA5E9;
-        color: white;
-        border: none;
-    }
+div.stDownloadButton > button:hover {
+    background: linear-gradient(110deg, #0EA5E9, #06B6D4);
+    color: #FFFFFF;
+    border: 1px solid #7DD3FC;
+    transform: translateY(-2px);
+}
 
     /* General buttons */
     .stButton > button {
@@ -187,10 +190,16 @@ div[data-testid="stMetric"]:hover {
 
     /* Select boxes and multiselects */
     [data-baseweb="select"] > div {
-        background-color: #17243A;
-        border-color: #344861;
-        border-radius: 8px;
-    }
+    background-color: #172A42;
+    border: 1px solid #36516F;
+    border-radius: 10px;
+    min-height: 44px;
+    transition: border-color 0.2s ease;
+}
+
+[data-baseweb="select"] > div:hover {
+    border-color: #38BDF8;
+}
 
     /* Responsive spacing */
     @media (max-width: 768px) {
@@ -355,8 +364,8 @@ st.line_chart(
     x_label="Monitoring Date",
     y_label=selected_metric,
     color="#38BDF8",
-    height=380,
-    use_container_width=True
+    height=420,
+    width="stretch"
 )
 
 st.divider()
