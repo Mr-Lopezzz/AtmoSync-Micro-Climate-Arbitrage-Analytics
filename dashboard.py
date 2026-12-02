@@ -1,6 +1,7 @@
 from pathlib import Path
 import pandas as pd
 import streamlit as st
+import matplotlib.pyplot as plt
 
 # --------------------------------------------------
 # CONFIGURATION
@@ -817,11 +818,49 @@ st.dataframe(
 # Comfort Index Comparison Chart
 st.markdown("### 🏆 Comfort Index by Location")
 
-st.bar_chart(
-    kpi["Comfort Index"],
-    horizontal=True,
-    use_container_width=True
+comfort_data = kpi["Comfort Index"].sort_values()
+
+fig, ax = plt.subplots(figsize=(10, 5))
+
+bars = ax.barh(
+    comfort_data.index,
+    comfort_data.values,
+    color="#38BDF8",
+    edgecolor="#0B1220"
 )
+
+# Highlight the highest-performing location
+bars[-1].set_color("#22C55E")
+
+# Display comfort scores
+ax.bar_label(
+    bars,
+    fmt="%.2f",
+    padding=6,
+    color="white",
+    fontsize=10,
+    fontweight="bold"
+)
+
+ax.set_xlabel("Average Comfort Score", color="white")
+ax.set_ylabel("Monitoring Location", color="white")
+ax.set_title("Comfort Index by Location", color="white", fontweight="bold")
+
+ax.set_facecolor("#101D30")
+fig.patch.set_facecolor("#101D30")
+
+ax.tick_params(colors="white")
+ax.spines["bottom"].set_color("#315273")
+ax.spines["left"].set_color("#315273")
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
+
+ax.set_xlim(0, 110)
+ax.grid(axis="x", alpha=0.15)
+
+plt.tight_layout()
+st.pyplot(fig)
+plt.close(fig)
 # --------------------------------------------------
 # HOURLY ANALYSIS
 # --------------------------------------------------
@@ -837,10 +876,39 @@ hourly = (
     .reindex(range(24))
 )
 
-st.line_chart(
-    hourly,
-    use_container_width=True
+fig, ax = plt.subplots(figsize=(11, 4.5))
+
+ax.plot(
+    hourly.index,
+    hourly.values,
+    color="#38BDF8",
+    linewidth=2.5,
+    marker="o",
+    markersize=5
 )
+
+ax.set_title(
+    f"{selected_metric} by Hour",
+    color="white",
+    fontweight="bold"
+)
+
+ax.set_xlabel("Hour of Day", color="white")
+ax.set_ylabel(selected_metric, color="white")
+
+ax.set_xticks(range(24))
+ax.tick_params(colors="white")
+
+ax.set_facecolor("#101D30")
+fig.patch.set_facecolor("#101D30")
+
+ax.grid(alpha=0.18)
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
+
+plt.tight_layout()
+st.pyplot(fig)
+plt.close(fig)
 
 # --------------------------------------------------
 
