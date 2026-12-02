@@ -160,3 +160,12 @@ python -m streamlit run dashboard.py
 
 The dashboard displays climate observations,
 temperature, humidity, and daily climate trends.
+
+## Data Filtering and Preprocessing
+
+In this step, we performed data filtering to remove
+unnecessary and invalid records from the raw dataset.
+We used Python and Pandas to process the environmental
+data and prepare it for further analysis.
+The filtered data helps improve the accuracy of
+micro-climate analysis and dashboard visualization.
