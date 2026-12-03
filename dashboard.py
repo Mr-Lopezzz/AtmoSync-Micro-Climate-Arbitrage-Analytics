@@ -600,7 +600,7 @@ if not view.empty:
         st.dataframe(
             anomaly_results[display_columns],
             hide_index=True,
-            use_container_width=True
+            width="stretch"
         )
 
     else:
@@ -709,7 +709,7 @@ if not view.empty:
     st.dataframe(
         risk_display,
         hide_index=True,
-        use_container_width=True
+        width="stretch"
     )
 
     st.markdown("#### Risk Score Comparison")
@@ -718,7 +718,7 @@ if not view.empty:
         risk_summary[["Risk_Score"]],
         y_label="Relative Risk Score",
         x_label="Monitoring Location",
-        use_container_width=True
+        width="stretch"
     )
 
     st.caption(
@@ -769,20 +769,6 @@ kpi.insert(
     "Performance Rank",
     range(1, len(kpi) + 1)
 )
-
-# Style table headers
-kpi_styled = kpi.style.set_table_styles([
-    {
-        "selector": "th",
-        "props": [
-            ("background-color", "#172F4A"),
-            ("color", "#38BDF8"),
-            ("font-weight", "bold"),
-            ("border", "1px solid #315273"),
-            ("padding", "10px")
-        ]
-    }
-])
 
 # Display Interactive Location Performance Table
 st.dataframe(
@@ -985,24 +971,60 @@ st.dataframe(
     }
 )
 
+
 st.markdown("#### 📊 Location Risk Comparison")
 
-risk_chart = risk_summary[["Risk_Score"]].reset_index()
-
-risk_chart["Chart_Location"] = [
-    f"{rank:02d} - {location}"
-    for rank, location in enumerate(risk_chart["location_id"], start=1)
-]
-
-st.bar_chart(
-    risk_chart,
-    x="Chart_Location",
-    y="Risk_Score",
-    y_label="Relative Risk Score",
-    x_label="Monitoring Location",
-    use_container_width=True
+risk_chart = (
+    risk_summary[["Risk_Score"]]
+    .reset_index()
+    .sort_values("Risk_Score", ascending=True)
 )
-print(risk_chart.to_string(index=False))
+
+fig, ax = plt.subplots(figsize=(10, 5))
+
+bars = ax.barh(
+    risk_chart["location_id"].astype(str),
+    risk_chart["Risk_Score"],
+    color="#38BDF8",
+    edgecolor="#0B1220"
+)
+
+# Highlight the highest-risk location
+bars[-1].set_color("#EF4444")
+
+# Display exact risk scores
+ax.bar_label(
+    bars,
+    fmt="%.2f",
+    padding=6,
+    color="white",
+    fontsize=10,
+    fontweight="bold"
+)
+
+ax.set_xlabel("Relative Risk Score", color="white")
+ax.set_ylabel("Monitoring Location", color="white")
+ax.set_title(
+    "Location Risk Comparison",
+    color="white",
+    fontweight="bold"
+)
+
+ax.set_facecolor("#101D30")
+fig.patch.set_facecolor("#101D30")
+
+ax.tick_params(colors="white")
+ax.spines["bottom"].set_color("#315273")
+ax.spines["left"].set_color("#315273")
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
+
+ax.grid(axis="x", alpha=0.15)
+ax.set_axisbelow(True)
+
+plt.tight_layout()
+st.pyplot(fig)
+plt.close(fig)
 
 st.caption(
     "Risk counts reflect high-risk observations within the selected filters."
@@ -1023,21 +1045,95 @@ st.caption(
 
 rc1, rc2 = st.columns(2)
 
+
 with rc1:
-    st.markdown("#### Rain Risk")
-    st.bar_chart(
-        view["rain_risk"].value_counts().reindex(
-            ["Low", "Medium", "High", "Unknown"], fill_value=0
-        )
+    st.markdown("#### 🌧️ Rain Risk")
+
+    rain_counts = view["rain_risk"].value_counts().reindex(
+        ["Low", "Medium", "High", "Unknown"],
+        fill_value=0
     )
 
-with rc2:
-    st.markdown("#### Wind Risk")
-    st.bar_chart(
-        view["wind_risk"].value_counts().reindex(
-            ["Low", "Medium", "High", "Unknown"], fill_value=0
-        )
+    fig, ax = plt.subplots(figsize=(6, 4))
+
+    colors = ["#22C55E", "#F59E0B", "#EF4444", "#94A3B8"]
+
+    bars = ax.bar(
+        rain_counts.index,
+        rain_counts.values,
+        color=colors,
+        edgecolor="#0B1220"
     )
+
+    ax.bar_label(
+        bars,
+        padding=4,
+        color="white",
+        fontweight="bold"
+    )
+
+    ax.set_title("Rain Risk Distribution", color="white", fontweight="bold")
+    ax.set_ylabel("Number of Records", color="white")
+    ax.set_facecolor("#101D30")
+    fig.patch.set_facecolor("#101D30")
+
+    ax.tick_params(colors="white")
+    ax.spines["bottom"].set_color("#315273")
+    ax.spines["left"].set_color("#315273")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    ax.grid(axis="y", alpha=0.15)
+    ax.set_axisbelow(True)
+
+    plt.tight_layout()
+    st.pyplot(fig)
+    plt.close(fig)
+
+
+with rc2:
+    st.markdown("#### 💨 Wind Risk")
+
+    wind_counts = view["wind_risk"].value_counts().reindex(
+        ["Low", "Medium", "High", "Unknown"],
+        fill_value=0
+    )
+
+    fig, ax = plt.subplots(figsize=(6, 4))
+
+    colors = ["#22C55E", "#F59E0B", "#EF4444", "#94A3B8"]
+
+    bars = ax.bar(
+        wind_counts.index,
+        wind_counts.values,
+        color=colors,
+        edgecolor="#0B1220"
+    )
+
+    ax.bar_label(
+        bars,
+        padding=4,
+        color="white",
+        fontweight="bold"
+    )
+
+    ax.set_title("Wind Risk Distribution", color="white", fontweight="bold")
+    ax.set_ylabel("Number of Records", color="white")
+    ax.set_facecolor("#101D30")
+    fig.patch.set_facecolor("#101D30")
+
+    ax.tick_params(colors="white")
+    ax.spines["bottom"].set_color("#315273")
+    ax.spines["left"].set_color("#315273")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    ax.grid(axis="y", alpha=0.15)
+    ax.set_axisbelow(True)
+
+    plt.tight_layout()
+    st.pyplot(fig)
+    plt.close(fig)
 
 # --------------------------------------------------
 
@@ -1072,7 +1168,7 @@ with d1:
         data=view.to_csv(index=False).encode("utf-8"),
         file_name="atmosync_filtered_data.csv",
         mime="text/csv",
-        use_container_width=True
+        width="stretch"
     )
 
 with d2:
@@ -1086,7 +1182,7 @@ with d2:
         data=risk_by_location.to_csv(index=False).encode("utf-8"),
         file_name="atmosync_location_risk_report.csv",
         mime="text/csv",
-        use_container_width=True
+        width="stretch"
     )
 
 st.caption(
