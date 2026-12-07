@@ -169,3 +169,27 @@ We used Python and Pandas to process the environmental
 data and prepare it for further analysis.
 The filtered data helps improve the accuracy of
 micro-climate analysis and dashboard visualization.
+
+Project Features
+
+AtmoSync is a Data Analytics project focused on analyzing micro-climate data.
+
+Key Features
+
+- Data Collection
+- Data Cleaning
+- Exploratory Data Analysis (EDA)
+- Data Visualization
+- Interactive Dashboard
+
+Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Streamlit
+
+Project Goal
+
+To analyze climate-related data and present meaningful insights through data visualization and dashboards.
