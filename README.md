@@ -193,3 +193,14 @@ Technologies Used
 Project Goal
 
 To analyze climate-related data and present meaningful insights through data visualization and dashboards.
+
+## Project Objectives
+
+The main objective of AtmoSync is to analyze weather and environmental data to identify patterns, trends, and insights. This project aims to transform raw data into meaningful information using data analytics techniques and visualizations.
+
+## Project Benefits
+
+- Helps understand weather patterns.
+- Supports data-driven decision-making.
+- Provides meaningful insights through data visualization.
+- Improves analytical and reporting skills.
