@@ -37,6 +37,7 @@ def generate_sensor_reading():
     return reading
 
 
+
 def main():
     print("AtmoSync IoT Simulator Started")
     print("Monitoring:", CONTAINER_ID)
@@ -49,11 +50,54 @@ def main():
 
             print(json.dumps(sensor_data), flush=True)
 
+            with open("container_sensor_data.csv", "a", newline="") as file:
+                import csv
+
+                writer = csv.DictWriter(
+                    file,
+                    fieldnames=sensor_data.keys()
+                )
+
+                if file.tell() == 0:
+                    writer.writeheader()
+
+                writer.writerow(sensor_data)
+
             time.sleep(2)
 
     except KeyboardInterrupt:
         print("\nIoT Simulator Stopped.")
 
+
+def main():
+    print("AtmoSync IoT Simulator Started")
+    print("Monitoring:", CONTAINER_ID)
+    print("Commodity:", COMMODITY)
+    print("-" * 50)
+
+    try:
+        while True:
+            sensor_data = generate_sensor_reading()
+
+            print(json.dumps(sensor_data), flush=True)
+
+            with open("container_sensor_data.csv", "a", newline="") as file:
+                import csv
+
+                writer = csv.DictWriter(
+                    file,
+                    fieldnames=sensor_data.keys()
+                )
+
+                if file.tell() == 0:
+                    writer.writeheader()
+
+                writer.writerow(sensor_data)
+
+            time.sleep(2)
+
+    except KeyboardInterrupt:
+        print("\nIoT Simulator Stopped.")
 
 if __name__ == "__main__":
     main()
