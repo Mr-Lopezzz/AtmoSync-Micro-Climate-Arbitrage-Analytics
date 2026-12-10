@@ -1,142 +1,248 @@
-AtmoSync — Micro-Climate Analytics
+# 🌍 AtmoSync — Micro-Climate & Supply Chain Intelligence
 
-Environmental Intelligence & Weather Risk Monitoring Platform
+### Environmental Analytics | IoT Monitoring | Spoilage Risk | Market Arbitrage
 
-Project Overview
+## 1. Project Overview
 
-AtmoSync is a Python-based data analytics platform designed to process, analyze, and visualize micro-climate observations across multiple monitoring locations.
+AtmoSync is a Python-based analytics and supply-chain intelligence project that combines micro-climate monitoring, simulated IoT sensor data, container health analysis, and spoilage-aware market profitability modelling.
 
-The platform transforms climate telemetry into meaningful insights through interactive dashboards, location-level comparisons, statistical anomaly detection, and experimental weather risk scoring.
+The project demonstrates how environmental telemetry and data analytics can support monitoring of perishable commodities and comparison of potential destination markets.
 
-Key Features
+It integrates interactive dashboards, climate trend analysis, environmental risk scoring, container monitoring, and market intelligence into one learning-oriented portfolio project.
 
-Interactive Climate Dashboard: Explore environmental observations using location and metric filters.
+## 2. Key Features
 
-Executive Overview: Monitor total observations, average temperature, humidity, and comfort index.
+### Micro-Climate Analytics
+- Interactive climate dashboard.
+- Temperature and humidity analysis.
+- Daily climate trend monitoring.
+- Location-level performance comparison.
+- Experimental weather risk scoring.
+- Statistical anomaly detection.
 
-Climate Trend Analysis: Visualize daily climate patterns.
+### IoT Container Monitoring
+- Simulated container sensor readings.
+- Temperature, humidity and vibration monitoring.
+- GPS location tracking.
+- Container health and risk classification.
+- Estimated quality scoring.
 
-Location Performance: Compare temperature, humidity, wind speed, and comfort across locations.
+### Spoilage Arbitrage Intelligence
+- Geographical distance calculation.
+- Estimated road distance and transit time.
+- Projected quality after transit.
+- Quality-adjusted market pricing.
+- Transport-adjusted net returns.
+- Destination market ranking.
+- CSV report generation.
 
-Weather Risk Monitoring: Identify high rain-risk and wind-risk observations.
+### Interactive Dashboards
+- Streamlit micro-climate dashboard.
+- Streamlit supply-chain intelligence dashboard.
+- Sensor trend visualizations.
+- Container risk distribution.
+- Market profitability comparison.
+- Downloadable analytical reports.
 
-Executive Climate Insights: Identify significant location-level climate patterns.
+## 3. Technology Stack
 
-Climate Anomaly Detection: Flag unusual temperature and humidity observations using statistical thresholds.
+| Technology | Purpose |
+|---|---|
+| Python | Core programming and analytics |
+| Pandas | Data cleaning and processing |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualization |
+| Streamlit | Interactive dashboards |
+| CSV | Data storage and exchange |
+| Power BI | Business intelligence reporting |
+| GitHub | Project version control |
 
-Advanced Risk Intelligence: Calculate experimental location-level risk scores.
+## 4. Project Architecture
 
-Data Export: Download filtered climate datasets and risk reports.
+```text
+MICRO-CLIMATE ANALYTICS
+        |
+        v
+Climate Dataset
+        |
+        v
+Data Cleaning and Analysis
+        |
+        v
+Climate Risk Analytics
+        |
+        v
+Original Streamlit Dashboard
 
-Technology Stack
 
-Technology
+SUPPLY CHAIN INTELLIGENCE
+        |
+        v
+IoT Sensor Simulator
+        |
+        v
+Container Sensor Data
+        |
+        v
+Container Health Analysis
+        |
+        v
+Container Health Reports
+        |
+        v
+Spoilage Arbitrage Engine
+        |
+        +---- Market Pricing Data
+        |
+        +---- GPS Distance Analysis
+        |
+        +---- Transit Estimation
+        |
+        +---- Projected Quality
+        |
+        v
+Market Profitability Ranking
+        |
+        v
+Supply Chain Streamlit Dashboard
+```
 
-Purpose
+## 5. Main Project Files
 
-Python
+| File | Purpose |
+|---|---|
+| `analysis.py` | Micro-climate data analysis |
+| `dashboard.py` | Original climate dashboard |
+| `iot_simulator.py` | Simulated container sensor data |
+| `container_health.py` | Container health and risk analysis |
+| `spoilage_arbitrage.py` | Transit and market profitability analysis |
+| `supply_chain_dashboard.py` | Supply-chain intelligence dashboard |
+| `container_sensor_data.csv` | Simulated sensor readings |
+| `container_health_report.csv` | Container health analysis |
+| `container_summary.csv` | Container-level summary |
+| `commodity_market_prices.csv` | Demonstration market prices |
+| `spoilage_arbitrage_report.csv` | Combined market analysis report |
 
-Data processing and application logic
+## 6. Analytical Methodology
 
-Pandas
+### Climate Analysis
+Climate observations are processed to examine temperature, humidity, environmental trends and location-level variations.
 
-Data cleaning and analysis
+### Anomaly Detection
+Statistical thresholds are used to identify unusual environmental observations.
 
-NumPy
+### Container Risk Analysis
+Temperature, humidity and vibration conditions are evaluated using experimental alert thresholds and weighted risk scores.
 
-Numerical operations
+### Spoilage-Aware Market Analysis
+The arbitrage engine estimates:
+- Straight-line geographical distance.
+- Approximate road distance.
+- Estimated transit duration.
+- Projected commodity quality.
+- Quality-adjusted selling price.
+- Net return after supplied transport costs.
 
-Matplotlib
+## 7. Demonstration Results
 
-Data visualization
+The current container demonstration includes:
+- 167 simulated sensor readings.
+- 1 container summary.
+- 5 destination markets.
+- Container health and risk reports.
+- Spoilage-aware market profitability comparison.
 
-Streamlit
+The latest demonstration ranked Mumbai as the highest-return destination, with an estimated net return of INR 204.25 per kg.
 
-Interactive dashboard
+This result is based on illustrative prices, costs and simulation assumptions.
 
-CSV
+## 8. Installation and Execution
 
-Dataset storage and exchange
+### Install dependencies
 
-Project Structure
-
-AtmoSync/
-├── analysis.py
-├── dashboard.py
-├── atmosync_raw.csv
-├── atmosync_clean.csv
-├── requirements.txt
-├── README.md
-└── outputs/
-
-Analytical Methodology
-
-Climate Trends
-
-Daily averages are calculated using timestamp-based resampling.
-
-Anomaly Detection
-
-Observations more than two standard deviations from their location-specific mean are flagged for investigation.
-
-Experimental Risk Intelligence
-
-A weighted scoring method combines high rain-risk observations, high wind-risk observations, and average climate deviations.
-
-These scores are exploratory portfolio indicators, not official meteorological warnings.
-
-Installation and Setup
-
-Clone the repository:
-
-git clone https://github.com/Mr-Lopezzz/AtmoSync-Micro-Climate-Arbitrage-Analytics.git
-cd AtmoSync-Micro-Climate-Arbitrage-Analytics
-
-Create and activate a Linux virtual environment:
-
-python3 -m venv .venv-linux
-source .venv-linux/bin/activate
-
-Install dependencies:
-
+```bash
 python -m pip install -r requirements.txt
+```
 
-Run the analysis:
+### Run the micro-climate analysis
 
+```bash
 python analysis.py
+```
 
-Launch the dashboard:
+### Launch the original climate dashboard
 
-.\.venv\Scripts\python.exe -m streamlit run dashboard.py
+```bash
+python -m streamlit run dashboard.py
+```
 
-Open the dashboard in your browser:
+### Run the container simulator
 
-http://localhost:8501
+```bash
+python iot_simulator.py
+```
 
-Project Skills Demonstrated
+### Generate container health reports
 
-Data cleaning and transformation
+```bash
+python container_health.py
+```
 
-Exploratory data analysis
+### Run the spoilage arbitrage engine
 
-Statistical analysis
+```bash
+python spoilage_arbitrage.py
+```
 
-Interactive dashboard development
+### Launch the supply-chain dashboard
 
-Time-series analytics
+```bash
+python -m streamlit run supply_chain_dashboard.py
+```
 
-Anomaly detection
+## 9. Modelling Assumptions and Limitations
 
-Risk-oriented data visualization
+This is an educational portfolio demonstration.
 
-Python application development
+- IoT readings are simulated.
+- Commodity market prices and transport costs are illustrative.
+- Average road speed is assumed to be 40 km/h.
+- Estimated road distance uses a 1.25 multiplier on straight-line distance.
+- Quality deterioration uses an assumed 0.25 quality points per transit hour.
 
-Project Purpose
+These assumptions are not scientifically validated spoilage rates, actual logistics quotations or operational shipment recommendations.
 
-AtmoSync is an independent portfolio project demonstrating the application of Python-based analytics and interactive visualization to environmental telemetry.
+## 10. Future Enhancements
 
-Disclaimer
+- Apache Kafka streaming demonstration.
+- Snowflake data warehouse integration.
+- dbt data transformation workflows.
+- Apache Superset dashboards.
+- Slack and email notifications.
+- Live commodity pricing integration.
+- Improved commodity-specific shelf-life modelling.
 
-This project is a portfolio demonstration using synthetic or public-safe climate telemetry. Its anomaly detection and risk indicators are experimental and are not intended for operational weather forecasting or emergency decisions.
+## 11. Skills Demonstrated
 
-Project development updates and documentation improvements by the internship team.
+- Python programming.
+- Data cleaning and transformation.
+- Exploratory data analysis.
+- Statistical analysis.
+- IoT data simulation.
+- Risk analytics.
+- Geospatial calculations.
+- Business profitability analysis.
+- Dashboard development.
+- Data-driven decision support.
+
+## 12. Project Purpose
+
+AtmoSync is an independent learning and portfolio project demonstrating the application of Python analytics, environmental monitoring and supply-chain intelligence to practical business scenarios.
+
+---
+
+**Project:** AtmoSync — Micro-Climate & Supply Chain Intelligence  
+**Author:** Nithish Lopes  
+**Project Type:** Data Analytics / Supply Chain Analytics / Learning Portfolio
+
+**Disclaimer:** This project is intended for educational and demonstration purposes. Its simulated data and experimental risk and quality models are not validated for operational decisions.
