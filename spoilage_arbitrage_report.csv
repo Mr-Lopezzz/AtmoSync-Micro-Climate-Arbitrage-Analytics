@@ -1,0 +1,6 @@
+market_name,distance_km,market_price_per_kg,estimated_quality_pct,quality_adjusted_price,transport_cost_per_kg,net_return_per_kg
+Mumbai,845.32,240.0,99.21,238.1,18.0,220.1
+Pune,735.23,230.0,99.21,228.18,15.0,213.18
+Hyderabad,499.99,220.0,99.21,218.26,10.0,208.26
+Chennai,290.17,210.0,99.21,208.34,12.0,196.34
+Bengaluru,0.0,180.0,99.21,178.58,5.0,173.58
