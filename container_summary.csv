@@ -1,0 +1,2 @@
+container_id,commodity,total_readings,average_estimated_quality,maximum_temperature_exposure_minutes,latest_risk_level
+Container_A,Avocados,167,99.21,0.67,High
